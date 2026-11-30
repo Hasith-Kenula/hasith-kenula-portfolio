@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -13,9 +13,17 @@ import {
   Database,
   Layers3,
   ExternalLink,
-  Download,
   X,
+  LoaderCircle,
+  Eye,
+  MousePointer2,
+  Download,
 } from "lucide-react";
+
+type VisitorResponse = {
+  success: boolean;
+  count: number
+}
 
 type Project = {
   number: string;
@@ -105,6 +113,54 @@ function App() {
   );
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [activeCodeTab, setActiveCodeTab] = useState<"developer" | "visitors">("visitors");
+  const [hasInteractedWithTabs, setHasInteractedWithTabs] = useState(false);
+
+  const hasCountVisited = useRef(false)
+
+  useEffect(() => {
+    if (hasInteractedWithTabs) return;
+
+    const interval = setInterval(() => {
+      setActiveCodeTab((currentTab) =>
+        currentTab === "developer" ? "visitors" : "developer"
+      );
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [hasInteractedWithTabs]);
+
+  useEffect(() => {
+    if (hasCountVisited.current) return
+    hasCountVisited.current = true
+
+    const countVisit = async (): Promise<void> => {
+      try {
+        setIsLoading(true);
+        const response = await fetch("https://portfolio-counter-api-eight.vercel.app/api/visitors/visit", {
+          method: "POST",
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to count portfolio visit")
+        }
+
+        const data: VisitorResponse = await response.json()
+
+        if (data.success) {
+          setVisitorCount(data.count)
+        }
+      } catch (error) {
+        console.error("Visitor counter error:", error);
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    void countVisit();
+  }, [])
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("portfolio-theme", theme);
@@ -164,6 +220,14 @@ function App() {
               practical solutions and continuously learning new technologies.
             </p>
             <div className="hero-actions">
+              <a
+                href={`${import.meta.env.BASE_URL}Hasith-Kenula-CV.pdf`}
+                download="Hasith-Kenula-CV.pdf"
+                className="button button-primary"
+              >
+                Download CV
+                <Download size={16} />
+              </a>
               <a className="button button-primary" href="#projects">
                 Explore my work <ArrowUpRight size={17} />
               </a>
@@ -196,7 +260,7 @@ function App() {
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two" />
             <div className="hero-glow" />
-            <div className="code-window">
+            {/* <div className="code-window">
               <div className="window-top">
                 <span />
                 <span />
@@ -229,11 +293,202 @@ function App() {
                 <p>{"}"};</p>
                 <p className="code-cursor">▌</p>
               </div>
+            </div> */}
+            <div className="code-window-wrap">
+              <div className="code-window">
+                {/* Editor Title Bar */}
+                {/* <div className="window-top">
+                <span />
+                <span />
+                <span />
+                <small>VS Code</small>
+              </div> */}
+                <div className="window-top">
+                  <div className="window-controls">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+
+                  <small>
+                    hasith-portfolio <span>—</span> Visual Studio Code
+                  </small>
+
+                  <div className="window-top-right">
+                    <Code2 size={13} />
+                  </div>
+                </div>
+
+                {/* Editor Tabs */}
+                <div className="editor-tabs">
+                  <button
+                    className={`editor-tab ${activeCodeTab === "developer" ? "active" : ""}`}
+                    onClick={() => {
+                      setHasInteractedWithTabs(true);
+                      setActiveCodeTab("developer");
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeCodeTab === "developer"}
+                  >
+                    <Code2 size={13} />
+                    developer.ts
+                  </button>
+
+                  <button
+                    className={`editor-tab ${activeCodeTab === "visitors" ? "active" : ""}`}
+                    onClick={() => {
+                      setHasInteractedWithTabs(true);
+                      setActiveCodeTab("visitors");
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeCodeTab === "visitors"}
+                  >
+                    <Eye size={13} />
+                    visitor-stats.ts
+                  </button>
+                  {!hasInteractedWithTabs && (
+                    <div className="animated-tab-cursor">
+                      <MousePointer2 size={19} />
+                    </div>
+                  )}
+                </div>
+
+                {/* Developer Tab */}
+                {activeCodeTab === "developer" && (
+                  <div className="code-lines">
+                    <p>
+                      <b>const</b> developer = {"{"}
+                    </p>
+
+                    <p className="indent">
+                      <i>name</i>: <em>"Hasith"</em>,
+                    </p>
+
+                    <p className="indent">
+                      <i>focus</i>: <em>"Full Stack"</em>,
+                    </p>
+
+                    <p className="indent">
+                      <i>learning</i>: [
+                    </p>
+
+                    <p className="indent2">
+                      <em>"Build"</em>, <em>"Learn"</em>,
+                    </p>
+
+                    <p className="indent2">
+                      <em>"Improve"</em>
+                    </p>
+
+                    <p className="indent">],</p>
+
+                    <p className="indent">
+                      <i>available</i>: <b className="bool">true</b>
+                    </p>
+
+                    <p>{"};"}</p>
+                    <p className="code-cursor">▌</p>
+                  </div>
+                )}
+
+                {/* Visitor Stats Tab */}
+                {activeCodeTab === "visitors" && (
+                  <>
+                    <div className="code-lines visitor-code">
+                      <p>
+                        <b>const</b> getVisitorStats = <b>async</b> () =&gt; {"{"}
+                      </p>
+
+                      <p className="indent">
+                        <b>const</b> response = <b>await</b> fetch(
+                      </p>
+
+                      <p className="indent2">
+                        <em>"/api/visitors"</em>
+                      </p>
+
+                      <p className="indent">);</p>
+
+                      <p className="indent">
+                        <b>const</b> data = <b>await</b> response.json();
+                      </p>
+
+                      <p className="indent">
+                        console.log(data.count);
+                      </p>
+
+                      <p>{"};"}</p>
+                    </div>
+
+                    <div className="terminal-output">
+                      <div className="terminal-heading">
+                        <span>
+                          <Code2 size={13} />
+                          TERMINAL
+                        </span>
+
+                        <span className="terminal-status">
+                          <span className="terminal-status-dot" />
+                          Connected
+                        </span>
+                      </div>
+
+                      <p className="terminal-command">
+                        <span>$</span> npm run visitor-stats
+                      </p>
+
+                      <p className="terminal-success">
+                        ✓ API connection established
+                      </p>
+
+                      <div className="terminal-result">
+                        <span>Total visits:</span>
+
+                        {visitorCount === null ? (
+                          <LoaderCircle
+                            size={15}
+                            className="visitor-loader-icon"
+                          />
+                        ) : (
+                          <strong>{visitorCount.toLocaleString()}</strong>
+                        )}
+                      </div>
+
+                      <p className="terminal-success">
+                        ✓ Visitor data retrieved successfully
+                      </p>
+
+                      <p className="terminal-cursor">▌</p>
+                    </div>
+                  </>
+                )}
+                <div className="editor-statusbar">
+                  <div>
+                    <span className="statusbar-item">
+                      <Code2 size={12} /> TypeScript
+                    </span>
+                    <span className="statusbar-item">UTF-8</span>
+                  </div>
+
+                  <div>
+                    <span className="statusbar-item">Ln 8, Col 2</span>
+                    <span className="statusbar-item">Spaces: 2</span>
+                    <span className="statusbar-item statusbar-ready">
+                      <span /> Ready
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="typescript-float" aria-label="TypeScript">
+                <strong>TS</strong>
+                <span>TypeScript</span>
+              </div>
             </div>
             <div className="floating-chip chip-react">
               <span>⚛</span> React
             </div>
-            <div className="floating-chip chip-ts">TS&nbsp; TypeScript</div>
             <div className="floating-chip chip-node">⬡&nbsp; Node.js</div>
             <div className="hero-caption">
               BUILDING ONE PROJECT AT A TIME <ArrowDown size={14} />
@@ -461,7 +716,38 @@ function App() {
         <a href="#home" className="back-top">
           Back to top ↑
         </a>
-        <small>© {new Date().getFullYear()} Hasith Kenula Fernando</small>
+        <div className="footer-info">
+          <small>
+            © {new Date().getFullYear()} Hasith Kenula Fernando
+          </small>
+
+          <small className="visitor-count">
+            {isLoading ? (
+              <>
+                <LoaderCircle
+                  className="visitor-loader-icon color"
+                  size={15}
+                  aria-label="Loading visitors"
+                />
+                Loading...
+              </>
+
+            ) :
+              visitorCount !== null ? (
+                <>
+                  <Eye size={15} aria-label="Total visitors" className="color" />
+                  <span className="color">{visitorCount?.toLocaleString()}</span>
+                </>
+              )
+                : (
+                  <LoaderCircle
+                    className="visitor-loader-icon color"
+                    size={15}
+                    aria-label="Loading visitors"
+                  />
+                )}
+          </small>
+        </div>
       </footer>
     </div>
   );

@@ -1,6 +1,6 @@
 # Hasith Kenula Fernando | Developer Portfolio
 
-Welcome to my personal developer portfolio! This website showcases my background, technical skills, and projects as an aspiring Full Stack Developer.
+Welcome to my personal developer portfolio! This website showcases my background, technical skills, projects, and journey as an aspiring Full Stack Developer.
 
 ## 🚀 About Me
 
@@ -12,23 +12,26 @@ I enjoy learning new technologies, solving problems, and developing projects tha
 
 - **Frontend:** React, TypeScript, JavaScript, HTML, CSS
 - **Backend:** Node.js, Express.js
-- **Database:** MySQL, SQL
+- **Database:** MySQL, SQL, MongoDB
 - **Mobile Development:** React Native, Expo
 - **Tools:** Git, GitHub, VS Code
 
 ## 💻 Featured Projects
 
 ### 1. Salon Reservation App
+
 A mobile application designed to simplify salon appointment booking and management.
 
-**Technologies:** React Native, Expo, TypeScript, Node.js, Express.js, SQL
+**Technologies:** React Native, Expo, TypeScript, Node.js, Express.js, MySQL
 
 ### 2. Library Records Management System
-A desktop application developed as an academic project to manage library records, including book borrowing records.
 
-**Technologies:** C#, WPF
+A desktop application developed as an academic project to manage library records, including book borrowing and returning records.
+
+**Technologies:** C#, .NET, WPF, XAML, SQL
 
 ### 3. Dino Game
+
 A browser-based dinosaur game inspired by the Chrome offline dinosaur game.
 
 **Technologies:** HTML, CSS, JavaScript
@@ -36,11 +39,17 @@ A browser-based dinosaur game inspired by the Chrome offline dinosaur game.
 ## ✨ Portfolio Features
 
 - Modern and responsive design
-- Light and dark theme
-- About me section
+- Light and dark theme support
+- About Me section
 - Technical skills section
-- Featured projects
+- Featured projects showcase
 - Contact and social media links
+- Downloadable CV in PDF format
+- Dynamic visitor counter
+- Visitor statistics terminal display
+- Interactive code editor-inspired UI
+- Animated cursor and automatic tab switching
+- Responsive layout for mobile and desktop devices
 
 ## ⚙️ Run Locally
 
@@ -74,10 +83,16 @@ Build for production:
 npm run build
 ```
 
+## 📄 CV
+
+You can download my CV directly from my portfolio website.
+
+The CV PDF is stored in the `public` directory and is available through the portfolio's Download CV button.
+
 ## 📬 Contact Me
 
 - **GitHub:** https://github.com/Hasith-Kenula
-- **LinkedIn:** www.linkedin.com/in/hasithkenula
+- **LinkedIn:** https://www.linkedin.com/in/hasithkenula
 - **Email:** hasithkenula@gmail.com
 
 ## 📄 License
