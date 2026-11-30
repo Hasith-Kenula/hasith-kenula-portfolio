@@ -221,8 +221,8 @@ function App() {
             </p>
             <div className="hero-actions">
               <a
-                href={`${import.meta.env.BASE_URL}Hasith-Kenula-CV.pdf`}
-                download="Hasith-Kenula-CV.pdf"
+                href={`${import.meta.env.BASE_URL}Hasith-Kenula.pdf`}
+                download="Hasith-Kenula.pdf"
                 className="button button-primary"
               >
                 Download CV
