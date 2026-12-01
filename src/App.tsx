@@ -449,7 +449,7 @@ function App() {
                         {visitorCount === null ? (
                           <LoaderCircle
                             size={15}
-                            className="visitor-loader-icon"
+                            className="visitor-loader-icon color"
                           />
                         ) : (
                           <strong>{visitorCount.toLocaleString()}</strong>
