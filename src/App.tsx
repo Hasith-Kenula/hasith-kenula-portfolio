@@ -720,7 +720,6 @@ function App() {
           <small>
             © {new Date().getFullYear()} Hasith Kenula Fernando
           </small>
-
           <small className="visitor-count">
             {isLoading ? (
               <>
@@ -748,6 +747,8 @@ function App() {
                 )}
           </small>
         </div>
+
+
       </footer>
     </div>
   );

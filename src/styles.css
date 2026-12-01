@@ -1000,6 +1000,8 @@ button {
 /* Visitor Counter */
 .footer-info {
   display: flex;
+  flex-direction: row;
+  justify-content: space-between;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
@@ -1729,5 +1731,51 @@ button {
     height: auto;
     min-height: 0;
     padding: 24px 0 76px;
+  }
+}
+/* Mobile Responsive Fixes */
+@media (max-width: 620px) {
+  /* Prevent code window from overflowing horizontally */
+  .hero-art {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .code-window-wrap {
+    width: min(100%, 410px);
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .code-window-wrap .code-window {
+    width: 100%;
+    max-width: 100%;
+    transform: none;
+  }
+
+  /* Keep floating tags within the mobile layout */
+  .chip-react {
+    right: 0;
+  }
+
+  .chip-node {
+    right: 0;
+  }
+
+  /* Stack hero buttons vertically on mobile */
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    justify-content: center;
+    flex-shrink: 1;
+    white-space: nowrap;
   }
 }
