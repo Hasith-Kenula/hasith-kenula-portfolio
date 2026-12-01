@@ -23,6 +23,7 @@ import {
 type VisitorResponse = {
   success: boolean;
   count: number
+  counted?: boolean
 }
 
 type Project = {
@@ -160,8 +161,21 @@ function App() {
     const countVisit = async (): Promise<void> => {
       try {
         setIsLoading(true);
+
+        //Get or create a unique visitor ID from localStorage
+        let visitorId = localStorage.getItem("portfolio-visitor-id");
+
+        if (!visitorId) {
+          visitorId = crypto.randomUUID();
+          localStorage.setItem("portfolio-visitor-id", visitorId);
+        }
+
         const response = await fetch("https://portfolio-counter-api-eight.vercel.app/api/visitors/visit", {
           method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ visitorId }),
         });
 
         if (!response.ok) {
