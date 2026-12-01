@@ -1779,3 +1779,39 @@ button {
     white-space: nowrap;
   }
 }
+/* Mobile cursor position adjustment */
+@media (max-width: 620px) {
+  .animated-tab-cursor {
+    left: 185px;
+  }
+
+  @keyframes cursor-tab-click {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    42% {
+      transform: translate(calc(-50% - 105px), -50%) scale(1);
+    }
+
+    46% {
+      transform: translate(calc(-50% - 105px), -50%) scale(0.8);
+    }
+
+    50% {
+      transform: translate(calc(-50% - 105px), -50%) scale(1);
+    }
+
+    92% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    96% {
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}

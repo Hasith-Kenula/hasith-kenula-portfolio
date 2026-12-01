@@ -115,22 +115,43 @@ function App() {
 
   const [visitorCount, setVisitorCount] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [activeCodeTab, setActiveCodeTab] = useState<"developer" | "visitors">("developer");
+  const [activeCodeTab, setActiveCodeTab] = useState<"developer" | "visitors">("visitors");
   const [hasInteractedWithTabs, setHasInteractedWithTabs] = useState(false);
 
   const hasCountVisited = useRef(false)
 
+
   useEffect(() => {
     if (hasInteractedWithTabs) return;
 
-    const interval = setInterval(() => {
-      setActiveCodeTab((currentTab) =>
-        currentTab === "developer" ? "visitors" : "developer"
-      );
-    }, 4000);
+    let developerTimer: ReturnType<typeof setTimeout>;
+    let visitorsTimer: ReturnType<typeof setTimeout>;
+    let cycleTimer: ReturnType<typeof setTimeout>;
 
-    return () => clearInterval(interval);
+    const runCycle = () => {
+      // Click Developer tab
+      developerTimer = setTimeout(() => {
+        setActiveCodeTab("developer");
+      }, 3680);
+
+      // Click Visitor Stats tab
+      visitorsTimer = setTimeout(() => {
+        setActiveCodeTab("visitors");
+      }, 7680);
+
+      // Start next cycle after 8 seconds
+      cycleTimer = setTimeout(runCycle, 8000);
+    };
+
+    runCycle();
+
+    return () => {
+      clearTimeout(developerTimer);
+      clearTimeout(visitorsTimer);
+      clearTimeout(cycleTimer);
+    };
   }, [hasInteractedWithTabs]);
+
 
   useEffect(() => {
     if (hasCountVisited.current) return
