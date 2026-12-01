@@ -115,7 +115,7 @@ function App() {
 
   const [visitorCount, setVisitorCount] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [activeCodeTab, setActiveCodeTab] = useState<"developer" | "visitors">("visitors");
+  const [activeCodeTab, setActiveCodeTab] = useState<"developer" | "visitors">("developer");
   const [hasInteractedWithTabs, setHasInteractedWithTabs] = useState(false);
 
   const hasCountVisited = useRef(false)
